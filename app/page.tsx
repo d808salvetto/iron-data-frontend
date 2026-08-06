@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type {Metadata} from 'next'
 import {getHomePage, urlFor} from '@/lib/sanity'
+import {safeHref} from '@/lib/safe-href'
 import Icon from '@/components/Icon'
 
 type Benefit = {
@@ -121,7 +122,7 @@ export default async function Home() {
           )}
           {home?.ctaText && home?.ctaLink && (
             <Link
-              href={home.ctaLink}
+              href={safeHref(home.ctaLink)}
               className="cyber-shadow cyber-shadow-press inline-block bg-primary text-on-primary font-bold uppercase tracking-[var(--text-label-tracking)] text-center transition-all w-full md:w-auto active:translate-x-1 active:translate-y-1 active:shadow-none"
               style={{padding: '1.25rem 2rem', fontSize: '0.875rem'}}
             >
@@ -232,7 +233,7 @@ export default async function Home() {
             )}
             {home.statsSection.ctaText && home.statsSection.ctaLink && (
               <Link
-                href={home.statsSection.ctaLink}
+                href={safeHref(home.statsSection.ctaLink)}
                 className="group inline-flex items-center gap-2 uppercase tracking-[var(--text-label-tracking)] text-primary border-b border-primary pb-1 font-semibold"
                 style={{fontSize: '0.75rem'}}
               >

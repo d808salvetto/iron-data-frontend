@@ -62,6 +62,19 @@ export type ActiveThemeResult = {
   fallbackTheme?: Theme | null
 }
 
+const SAFE_CSS_VALUE = /^[a-zA-Z0-9(),. \-/%"'!#_]+$/
+const FORBIDDEN_KEYWORDS = /(url\(|expression\(|@import|javascript:|<\s*script|<\s*style)/i
+const MAX_CSS_VALUE_LENGTH = 256
+
+function sanitizeCssValue(value: string | undefined | null): string | null {
+  if (!value || typeof value !== 'string') return null
+  const trimmed = value.trim()
+  if (trimmed.length === 0 || trimmed.length > MAX_CSS_VALUE_LENGTH) return null
+  if (!SAFE_CSS_VALUE.test(trimmed)) return null
+  if (FORBIDDEN_KEYWORDS.test(trimmed)) return null
+  return trimmed
+}
+
 function toCssColor(token: ColorToken, fallback: string): string {
   if (!token?.hex) return fallback
   const alpha = typeof token.alpha === 'number' ? token.alpha : 1
@@ -100,8 +113,9 @@ export function buildThemeCss(theme: Theme | null): string {
 
   const lines: string[] = []
   const push = (key: string, value: string | undefined | null) => {
-    if (value === undefined || value === null || value === '') return
-    lines.push(`  ${key}: ${value};`)
+    const safe = sanitizeCssValue(value)
+    if (safe === null) return
+    lines.push(`  ${key}: ${safe};`)
   }
   const pushColor = (key: string, value: ColorToken, fallback: string) => {
     const css = toCssColor(value, fallback)

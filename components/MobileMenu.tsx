@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react'
 import {usePathname} from 'next/navigation'
 import Link from 'next/link'
 import Icon from './Icon'
+import {safeHref} from '@/lib/safe-href'
 
 type HeaderLink = {label?: string | null; href?: string | null}
 
@@ -72,9 +73,9 @@ export default function MobileMenu({links, brand, ctaText, ctaLink}: MobileMenuP
             link.href && link.label ? (
               <Link
                 key={`${link.href}-${i}`}
-                href={link.href}
+                href={safeHref(link.href)}
                 className={`font-bold uppercase tracking-[var(--text-label-tracking)] ${
-                  pathname === link.href ? 'text-primary' : 'text-on-surface'
+                  pathname === safeHref(link.href) ? 'text-primary' : 'text-on-surface'
                 }`}
                 style={{fontSize: '1.5rem'}}
               >

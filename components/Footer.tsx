@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Icon from './Icon'
 import {getNavigation, getSiteSettings} from '@/lib/sanity'
+import {safeHref} from '@/lib/safe-href'
 
 type FooterLink = {label?: string | null; href?: string | null}
 type SocialLink = {platform?: string | null; url?: string | null}
@@ -46,9 +47,9 @@ export default async function Footer() {
                 soc.url && soc.platform ? (
                   <a
                     key={`${soc.url}-${i}`}
-                    href={soc.url}
+                    href={safeHref(soc.url)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={soc.platform}
                     className="hover:text-primary transition-colors"
                   >
@@ -69,7 +70,7 @@ export default async function Footer() {
               link.href && link.label ? (
                 <Link
                   key={`${link.href}-${i}`}
-                  href={link.href}
+                  href={safeHref(link.href)}
                   className="text-on-surface-variant hover:text-primary transition-colors"
                   style={{fontSize: '1rem'}}
                 >

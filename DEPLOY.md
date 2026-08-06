@@ -109,10 +109,12 @@ Desde tu máquina local:
 
 ```bash
 cd studio
-pnpm sanity cors add https://iron-data-frontend.vercel.app --credentials
+pnpm sanity cors add https://iron-data-frontend.vercel.app
 ```
 
 Reemplazá la URL por la real que te dio Vercel. Si después agregás dominios custom (ej: `https://irondata.com`), repetí con esa URL.
+
+> **Nota de seguridad:** NO uses la flag `--credentials`. Habilitar credenciales cross-origin permite que el browser envíe cookies a Sanity desde cualquier origen listado, lo que combinado con un eventual XSS en el frontend ampliaría la superficie de ataque. Visual Editing / draft mode funciona sin `--credentials`.
 
 ---
 

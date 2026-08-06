@@ -3,6 +3,7 @@ import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
 import {getPageBySlug, getPageSlugs, urlFor} from '@/lib/sanity'
+import {isExternalHref, safeHref} from '@/lib/safe-href'
 
 type ImageBlock = {
   _key?: string
@@ -104,13 +105,14 @@ const portableTextComponents: PortableTextComponents = {
     ),
     em: ({children}) => <em className="italic">{children}</em>,
     link: ({value, children}) => {
-      const href = (value as {href?: string} | undefined)?.href
-      const external = href?.startsWith('http')
+      const rawHref = (value as {href?: string} | undefined)?.href
+      const href = safeHref(rawHref)
+      const external = isExternalHref(href)
       return (
         <a
           href={href}
           target={external ? '_blank' : undefined}
-          rel={external ? 'noreferrer' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
           className="text-primary underline-offset-4 hover:underline"
         >
           {children}

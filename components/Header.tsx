@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {getActiveThemeResult, getNavigation, getSiteSettings} from '@/lib/sanity'
 import {getActiveTheme} from '@/lib/theme/theme'
+import {safeHref} from '@/lib/safe-href'
 import MobileMenu from './MobileMenu'
 
 type HeaderLink = {label?: string | null; href?: string | null}
@@ -43,7 +44,7 @@ export default async function Header() {
             link.href && link.label ? (
               <Link
                 key={`${link.href}-${i}`}
-                href={link.href}
+                href={safeHref(link.href)}
                 className="text-sm font-medium text-on-surface hover:text-primary transition-colors duration-[var(--duration-fast)]"
               >
                 {link.label}
